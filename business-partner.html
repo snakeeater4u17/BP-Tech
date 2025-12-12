@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Partner | Odoo Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --primary: #4a64c6;
+      --primary-dark: #394fa0;
+      --text: #1f2a44;
+      --muted: #61708f;
+      --card: #ffffff;
+      --accent: #ffb347;
+      --gradient: radial-gradient(120% 120% at 10% 10%, rgba(74,100,198,0.2), transparent),
+                  radial-gradient(120% 120% at 90% 20%, rgba(255,179,71,0.25), transparent),
+                  radial-gradient(100% 120% at 50% 90%, rgba(74,100,198,0.18), transparent);
+      --shadow: 0 20px 60px rgba(39, 57, 104, 0.12);
+      --radius: 16px;
+      --transition: all 200ms ease;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+      background-image: var(--gradient);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand .logo {
+      width: 64px;
+      height: 64px;
+      display: inline-block;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.08));
+    }
+    .partner-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(74,100,198,0.1);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .partner-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,179,71,0.18);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin: 0 0 12px;
+      letter-spacing: -0.6px;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(74,100,198,0.08);
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .tagline .pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74,100,198,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(74,100,198,0); }
+      100% { box-shadow: 0 0 0 0 rgba(74,100,198,0); }
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 10px 30px rgba(74,100,198,0.35);
+      transition: var(--transition);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(74,100,198,0.42);
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: rgba(31,42,68,0.08);
+      box-shadow: 0 10px 30px rgba(31,42,68,0.12);
+    }
+    .btn.secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(31,42,68,0.18);
+    }
+
+    .hero-card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      isolation: isolate;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -60% -20% auto auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(74,100,198,0.15), transparent 60%);
+      transform: rotate(-8deg);
+      z-index: 0;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat {
+      background: rgba(74,100,198,0.05);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(74,100,198,0.12);
+    }
+    .stat .label { color: var(--muted); font-size: 14px; }
+    .stat .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+    .section h2 {
+      font-size: 28px;
+      margin: 0 0 12px;
+      letter-spacing: -0.4px;
+    }
+    .section p.lead {
+      margin: 0 0 30px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid rgba(31,42,68,0.06);
+      box-shadow: 0 16px 40px rgba(31,42,68,0.08);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 46px rgba(31,42,68,0.12);
+    }
+    .card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(74,100,198,0.1);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(31,42,68,0.08);
+      box-shadow: 0 10px 24px rgba(31,42,68,0.08);
+      font-weight: 600;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .step {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(31,42,68,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .step::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px 12px auto;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(74,100,198,0.12), transparent 70%);
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(74,100,198,0.12);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step h4 { margin: 0 0 6px; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .cta-banner {
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(74,100,198,0.12), rgba(255,179,71,0.14));
+      border: 1px solid rgba(74,100,198,0.12);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31,42,68,0.08);
+    }
+    .contact form {
+      display: grid;
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label { font-weight: 600; color: var(--text); }
+    .field input, .field textarea {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(31,42,68,0.14);
+      font-size: 15px;
+      font-family: inherit;
+      transition: var(--transition);
+      background: #fff;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: rgba(74,100,198,0.6);
+      box-shadow: 0 0 0 4px rgba(74,100,198,0.12);
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .floating {
+      position: absolute;
+      pointer-events: none;
+      filter: blur(0);
+      opacity: 0.12;
+      animation: float 9s ease-in-out infinite;
+    }
+    .floating.one { width: 120px; height: 120px; background: radial-gradient(circle, rgba(74,100,198,0.2), transparent 60%); top: 8%; left: 6%; }
+    .floating.two { width: 140px; height: 140px; background: radial-gradient(circle, rgba(255,179,71,0.25), transparent 60%); top: 70%; right: 8%; animation-duration: 12s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: all 500ms ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+      .nav { padding: 16px; }
+      .hero { padding: 24px 16px 56px; }
+      .section { padding: 0 16px 56px; }
+      .cta-banner { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="floating one"></div>
+    <div class="floating two"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Business Partner logo" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#6a78b2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="20" width="46" height="80" rx="12"></rect>
+              <path d="M66 20h18c12.5 0 22 9.5 22 22s-9.5 22-22 22H66z"></path>
+              <path d="M66 64h24c14 0 24 10 24 22s-10 22-24 22H66z"></path>
+            </g>
+          </svg>
+        </span>
+        <div>
+          <div>Business Partner</div>
+          <small style="color:var(--muted); font-weight:600;">Odoo Partner</small>
+        </div>
+      </a>
+      <div class="partner-pill">
+        <span class="dot"></span>
+        Trusted Odoo Implementation Partner
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="reveal">
+        <div class="tagline"><span class="pulse"></span> Digital ERP Excellence</div>
+        <h1>Accelerate your operations with a certified Odoo partner.</h1>
+        <p>Business Partner designs, implements, and optimizes Odoo to fit the way you work—streamlining finance, sales, inventory, and customer journeys with measurable results.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Book a discovery call</a>
+          <a class="btn secondary" href="#services">See our services</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">Go-live success</div>
+            <div class="value">98%</div>
+          </div>
+          <div class="stat">
+            <div class="label">Automation gain</div>
+            <div class="value">+42%</div>
+          </div>
+          <div class="stat">
+            <div class="label">Support CSAT</div>
+            <div class="value">4.9/5</div>
+          </div>
+          <div class="stat">
+            <div class="label">Deployments</div>
+            <div class="value">120+</div>
+          </div>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div class="badge">Official Odoo Partner</div>
+          <div class="badge" style="background:rgba(74,100,198,0.06);">Manufacturing · Services · Retail</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <h2 class="reveal">What we deliver</h2>
+      <p class="lead reveal">Full-lifecycle Odoo services designed for speed to value and resilient operations.</p>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">A</div>
+          <h3>Advisory & Scoping</h3>
+          <p>Process discovery, fit-gap, and roadmap to align Odoo with your KPIs.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">I</div>
+          <h3>Implementation</h3>
+          <p>Agile builds across Sales, Inventory, Accounting, HR, and custom modules.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">D</div>
+          <h3>Data & Migration</h3>
+          <p>Structured migration, cleansing, and validation for a confident go-live.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">S</div>
+          <h3>Support & Success</h3>
+          <p>Proactive monitoring, SLAs, and optimization sprints after launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="badge reveal" style="margin-bottom:16px;">Odoo Partner Advantage</div>
+      <h2 class="reveal">Certified expertise, measurable impact.</h2>
+      <p class="lead reveal">We bring certified Odoo consultants, solution architects, and industry SMEs to deliver predictable implementations with automation-first thinking.</p>
+      <div class="process">
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <h4>Blueprint</h4>
+          <p>Workshops, KPIs, and design of an Odoo architecture that fits your teams.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <h4>Build & Integrate</h4>
+          <p>Module setup, customizations, and API integrations aligned to the blueprint.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <h4>Enable & Launch</h4>
+          <p>UAT, training, data cutover, and a safeguarded production go-live.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">4</div>
+          <h4>Optimize</h4>
+          <p>Continuous improvement sprints to elevate automation and insights.</p>
+        </div>
+      </div>
+      <div class="cta-banner reveal">
+        <div>
+          <strong>Need a rapid Odoo health check?</strong><br/>
+          We’ll review your current setup and give a concise action plan.
+        </div>
+        <a class="btn secondary" href="#contact">Request a review</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="reveal">Let’s build your next Odoo success.</h2>
+      <p class="lead reveal">Tell us about your goals and timelines. We’ll reply within one business day.</p>
+      <div class="grid">
+        <div class="contact reveal">
+          <form>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" placeholder="Company name" />
+            </div>
+            <div class="field">
+              <label for="message">Project details</label>
+              <textarea id="message" name="message" placeholder="What do you want to achieve with Odoo?"></textarea>
+            </div>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+        </div>
+        <div class="card reveal">
+          <div class="icon">✓</div>
+          <h3>Why Business Partner</h3>
+          <p style="margin-top:8px;">• Certified Odoo partner with cross-industry delivery.<br>
+            • Automation-first designs to increase throughput.<br>
+            • Structured change management and user training.<br>
+            • Post-go-live success team and SLA-backed support.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Business Partner · Odoo Partner</div>
+      <div>Built for modern, scalable operations.</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const onScroll = () => {
+      const trigger = window.innerHeight * 0.88;
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) el.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', onScroll);
+    window.addEventListener('load', onScroll);
+  </script>
+</body>
+</html>
+
